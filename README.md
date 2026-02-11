@@ -1,19 +1,18 @@
 ## Project Title
 
-GBDA302 Week 4 Example 5: Blob Platformer (JSON + Classes)
+GBDA302 Sidequest W4: Blob Platformer (JSON + Classes)
 
 ---
 
 ## Authors
 
-Karen Cochrane and David Han
+Changed made by Lisa; original by Karen Cochrane and David Han
 
 ---
 
 ## Description
 
-This matches the structure of the original blob sketch from Week 2 but moves
-details into classes.
+A blob platformer game where they must reach the red circle to advance to the next level. It includes varying platforms and obstacles to each level and shows increase in difficulty between levels. First level is standard platforming, second level includes wind pushing to the right, and the third level includes very narrow steps to navigate.
 
 ---
 
@@ -37,6 +36,6 @@ N/A
 
 ## GenAI
 
-The code was written by Dr. Karen Cochrane and David Han but they used GenAI to write the comments.
+GenAI was used to help debug code and help fix platform collisions to work.
 
 ---

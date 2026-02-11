@@ -21,6 +21,8 @@ let levelIndex = 0;
 let world; // WorldLevel instance (current level)
 let player; // BlobPlayer instance
 
+let gameState = "play"; // "play" or "win"
+
 function preload() {
   // Load the level data from disk before setup runs.
   data = loadJSON("levels.json");
@@ -43,14 +45,47 @@ function draw() {
   // 1) Draw the world (background + platforms)
   world.drawWorld();
 
+  // draw goal
+  fill(255, 0, 0);
+  circle(world.goal.x, world.goal.y, world.goal.r * 2);
+
+  // --- Level 2 spice: wind zone pushes player to the right ---
+  if (levelIndex === 1) {
+    player.vx += 0.3; // adjust strength
+  }
+
+  if (gameState === "win") {
+    background(255, 251, 207);
+    fill(0);
+    textAlign(CENTER, CENTER);
+    textSize(32);
+    text(" Yay! You completed all the levels!", width / 2, height / 2);
+    textSize(16);
+    text("Press R to play again", width / 2, height / 2 + 50);
+    textSize(14);
+    return;
+  }
+
   // 2) Update and draw the player on top of the world
   player.update(world.platforms);
   player.draw(world.theme.blob);
 
+  // collision: player touches goal goes to next level
+
+  const d = dist(player.x, player.y, world.goal.x, world.goal.y);
+  if (d < player.r + world.goal.r) {
+    if (levelIndex === data.levels.length - 1) {
+      gameState = "win"; // last level goes to victory screen
+    } else {
+      loadLevel(levelIndex + 1); // otherwise next level
+    }
+  }
+
   // 3) HUD
   fill(0);
   text(world.name, 10, 18);
-  text("Move: A/D or ←/→ • Jump: Space/W/↑ • Next: N", 10, 36);
+  text("Move: A/D or ←/→ • Jump: Space/W/↑, Press N to skip level", 10, 36);
+  text("Reach the red circle to advance!", 10, 54);
 }
 
 function keyPressed() {
@@ -58,7 +93,9 @@ function keyPressed() {
   if (key === " " || key === "W" || key === "w" || keyCode === UP_ARROW) {
     player.jump();
   }
-
+  if (key === "r" || key === "R") {
+    loadLevel(0);
+  }
   // Optional: cycle levels with N (as with the earlier examples)
   if (key === "n" || key === "N") {
     const next = (levelIndex + 1) % data.levels.length;
@@ -85,4 +122,5 @@ function loadLevel(i) {
 
   // Apply level settings + respawn.
   player.spawnFromLevel(world);
+  gameState = "play";
 }

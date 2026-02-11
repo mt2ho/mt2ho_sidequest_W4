@@ -48,6 +48,13 @@ class WorldLevel {
       r: levelJson.start?.r ?? 26,
     };
 
+    // Goal (red circle) data
+    this.goal = {
+      x: levelJson.goal?.x ?? 600,
+      y: levelJson.goal?.y ?? 120,
+      r: levelJson.goal?.r ?? 14,
+    };
+
     // Convert raw platform objects into Platform instances.
     this.platforms = (levelJson.platforms || []).map((p) => new Platform(p));
   }
